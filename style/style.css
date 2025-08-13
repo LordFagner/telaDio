@@ -1,0 +1,182 @@
+:root {
+    /* Variáveis de cor para fácil reutilização */
+    --vermelho: rgb(229, 9, 20);
+    --black: #040404;
+}
+
+/* Fonte personalizada Netflix */
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url('fonts/BebasNeue-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Reset básico de margem, padding e box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo da página */
+body {
+    background-color: var(--black); /* fundo preto */
+    font-family: 'Times New Roman', Times, serif;
+    color: white; /* texto padrão branco */
+}
+
+/* Parágrafo de descrição dos filmes */
+.descricao {
+    margin: 20px 0px 60px 0px;
+}
+
+/* Título principal */
+.titulo {
+    font-size: 40px;
+}
+
+/* Cabeçalho: container flex horizontal */
+header .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;        /* alinha verticalmente */
+    justify-content: space-between; /* espaço entre logo e menu */
+}
+
+/* Logo Netflix */
+header .logo {
+    color: var(--vermelho);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    margin-left: 5px;
+}
+
+/* Links do menu */
+header nav a {
+    text-decoration: none;
+    color: #AAA;
+    margin-right: 10px;
+    font-size: 20px;
+}
+
+header nav a:hover {
+    color: #fff; /* hover em branco */
+}
+
+/* Seção principal de destaque */
+.filme-principal {
+    font-size: 16px;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("/img/tsRy63Mu5cu8etL1X7ZLyf7UP1M.webp");
+    background-size: cover;    /* imagem cobre toda a área */
+    background-position: center; /* centraliza a imagem */
+
+    height: 60vh;              /* altura 60% da tela */
+    min-height: 300px;         /* mínimo para não ficar muito pequeno */
+    max-height: 500px;         /* máximo para não ficar exagerado */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* centraliza verticalmente */
+    align-items: flex-start;   /* alinha à esquerda */
+}
+
+/* Container interno do destaque */
+.filme-principal .container {
+    margin-left: 15px;
+    width: 60%; /* ocupa 60% da largura */
+}
+
+/* Botões do destaque */
+main .filme-principal .botoes .botao {
+    background-color: rgba(0, 0, 0, 0.5); /* semi-transparente */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    margin-right: 15px;
+    font-size: 12px;
+    font-family: 'Trebuchet MS', sans-serif;
+    cursor: pointer;
+    transition: .3s ease all;
+}
+
+main .filme-principal .botoes .botao:hover {
+    background-color: whitesmoke;
+    color: black;
+}
+
+/* Ícones nos botões */
+.botao i {
+    margin-right: 5px;
+}
+
+/* Área do carrossel */
+.carousel-wraper {
+    position: relative;
+    width: 90%;         /* largura centralizada */
+    margin: auto;
+    margin-top: 50px;
+    padding: 50px;
+    overflow: hidden;   /* esconde filmes fora da área */
+}
+
+/* Faixa rolável de filmes */
+.carousel {
+    display: flex;
+    gap: 10px;             /* espaço entre os filmes */
+    overflow-x: auto;      /* permite rolagem horizontal */
+    scroll-behavior: smooth; /* rolagem suave */
+    -ms-overflow-style: none; /* remove scroll no IE */
+    scrollbar-width: none;    /* remove scroll no Firefox */
+}
+.carousel::-webkit-scrollbar {
+    display: none; /* remove scroll no Chrome/Safari */
+}
+
+/* Cada card de filme */
+.movie {
+    flex: 0 0 200px;       /* largura fixa */
+    height: 300px;         /* altura fixa */
+    overflow: hidden;      /* corta imagem que passar */
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+/* Imagem do filme ajustada */
+.movie img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* preenche e corta sem distorcer */
+    border-radius: 8px;
+}
+
+/* Efeito zoom no hover */
+.movie:hover {
+    transform: scale(1.08);
+}
+
+/* Botões de navegação */
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    padding: 5px 10px;
+    border-radius: 50%;
+}
+
+/* Botão anterior à esquerda */
+.prev-btn {
+    left: 10px;
+}
+
+/* Botão próximo à direita */
+.next-btn {
+    right: 10px;
+}
